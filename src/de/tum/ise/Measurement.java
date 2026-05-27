@@ -13,13 +13,17 @@ public class Measurement {
 	}
 
 	public Measurement add(Measurement measurement) {
-		// TODO Implement this method
-		return null;
+        if(measurement.units != units){
+            throw new IllegalArgumentException("Units must be the same");
+        }
+        return new Measurement(this.distance + measurement.distance, measurement.units);
 	}
 
 	public Measurement subtract(Measurement measurement) {
-		// TODO Implement this method
-		return null;
+        if(measurement.units != units){
+            throw new IllegalArgumentException("Units must be the same");
+        }
+		return new Measurement(this.distance - measurement.distance, measurement.units);
 	}
 
 	@Override
